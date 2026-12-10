@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý Link & Tài liệu DevOps</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Link & Tài liệu DevOps</h1>
+    <span id="health" class="badge">đang kiểm tra...</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Thêm tài liệu</h2>
+      <form id="add-form">
+        <input name="title" placeholder="Tiêu đề" required maxlength="200">
+        <input name="url" type="url" placeholder="https://..." required maxlength="2048">
+        <input name="category" list="categories" placeholder="Danh mục (vd: docker, linux, ci-cd)" maxlength="50">
+        <datalist id="categories"></datalist>
+        <textarea name="description" placeholder="Ghi chú (tuỳ chọn)" rows="2" maxlength="2000"></textarea>
+        <button type="submit">Thêm</button>
+      </form>
+      <p id="form-msg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Tìm kiếm...">
+        <select id="filter"></select>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty" class="msg" hidden>Chưa có tài liệu nào.</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
